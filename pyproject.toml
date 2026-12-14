@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "soma2trace"
+version = "0.1.0"
+description = "1P/2P Calcium Imaging Cell Curation Pipeline: Classic (Bandpass + NoRMCorre + PCA-ICA) & Modern (Cellpose-SAM ViT)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.24,<2.4",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "scikit-image>=0.22",
+    "tifffile>=2024.1",
+    "h5py>=3.10",
+    "pyyaml>=6.0",
+    "click>=8.1",
+    "streamlit>=1.40",
+    "plotly>=5.20",
+]
+
+[project.optional-dependencies]
+classic = ["caiman>=1.13"]
+ml = ["torch>=2.2", "cellpose>=4.2"]
+desktop = [
+    "pywebview>=5.0",
+    "PyQt6>=6.6; sys_platform == 'linux'",
+    "PyQt6-WebEngine>=6.6; sys_platform == 'linux'",
+]
+inscopix = ["isx"]
+all = ["soma2trace[classic,ml,desktop]"]
+
+[project.scripts]
+soma2trace = "soma2trace.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[theme]
+base = "dark"
+primaryColor = "#00CC96"
+backgroundColor = "#0E1117"
+secondaryBackgroundColor = "#161B22"
+textColor = "#FAFAFA"
