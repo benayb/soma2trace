@@ -1,0 +1,41 @@
+experiment:
+  name: "subject_01_5day_classic"
+  mode: "classic"               # "classic" or "modern_vit"
+  fps_raw: 20.0
+  pixel_size_um: 1.0
+  output_dir: "results/subject_01_classic"
+  sessions:
+    - "data/day1.tif"
+    - "data/day2.tif"
+
+preprocessing:
+  crop: [20, -20, 20, -20]      # [y_min, y_max, x_min, x_max] or null
+  spatial_downsample: 4         # 4x spatial binning
+  bandpass:
+    enabled: true
+    low_freq_px: 0.005          # Removes patterns < 0.005 cycles/pixel
+    high_freq_px: 0.5           # Removes patterns > 0.5 cycles/pixel
+
+motion_correction:
+  rounds: 3
+  reference_frame_idx: 0
+  pw_rigid: true
+  max_shifts: [10, 10]
+  strides: [120, 120]
+  overlaps: [25, 25]
+  num_frames_split: 150
+  max_deviation_rigid: 5
+  decay_time: 0.4
+  max_allowed_dislocation_um: 5.0
+
+extraction:
+  downsample_hz: 5.0            # 20 Hz -> 5 Hz for PCA-ICA
+  n_pcs: 300
+  n_ics: 100
+  mu_spatiotemporal: 0.1
+  min_area_px: 15
+  max_area_px: 400
+
+traces:
+  target_hz: 20.0
+  baseline_percentile: 8

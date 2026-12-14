@@ -1,0 +1,38 @@
+experiment:
+  name: "subject_01_7day_vit"
+  mode: "modern_vit"
+  fps_raw: 20.0
+  pixel_size_um: 1.0
+  output_dir: "results/subject_01_vit"
+  sessions:
+    - "data/day1.tif"
+    - "data/day2.tif"
+
+preprocessing:
+  crop: [20, -20, 20, -20]
+  spatial_downsample: 2         # Lighter downsampling; ViT handles full detail
+  bandpass:
+    enabled: false              # Replaced by local correlation & PNR maps
+
+motion_correction:
+  rounds: 3
+  reference_frame_idx: 0
+  pw_rigid: true
+  max_shifts: [10, 10]
+  strides: [120, 120]
+  overlaps: [25, 25]
+  num_frames_split: 150
+  max_deviation_rigid: 5
+  decay_time: 0.4
+  max_allowed_dislocation_um: 5.0
+
+extraction:
+  vit_model: "cpsam"            # Cellpose-SAM Vision Transformer backbone
+  cell_diameter_px: 18
+  flow_threshold: 0.4
+  cellprob_threshold: 0.0
+  demix_overlapping: true       # Non-negative ridge demixing for 1P overlap
+
+traces:
+  target_hz: 20.0
+  baseline_percentile: 8
