@@ -70,24 +70,32 @@ Outputs are written to results/<experiment_name>/:
 
 ```text
 soma2trace/
-├── app.py                  # Streamlit pipeline runner & ROI curation studio
-├── environment.yml         # Full Conda environment (CaImAn + Cellpose-SAM + Streamlit)
-├── pyproject.toml          # Package metadata & CLI entrypoint
-├── requirements.txt        # Lightweight dependencies for Streamlit Cloud demo
+├── .gitignore                      # Ignores .venv/, __pycache__/, .soma2trace_tmp/, data/, results/, and large data (.isxd, .tif, .h5)
+├── .streamlit/
+│   └── config.toml                 # Dark mode theme configuration
+├── app.py                          # Root Streamlit entrypoint (calls soma2trace.app.render_app())
 ├── configs/
-│   ├── classic_1p.yaml     # Classic IDPS -> NoRMCorre -> PCA-ICA config
-│   └── modern_vit_1p.yaml  # Modern Cellpose-SAM ViT + demixing config
-├── src/soma2trace/
-│   ├── cli.py              # Command-line interface (`soma2trace run`)
-│   ├── config.py           # YAML configuration loader
-│   ├── io.py               # .isxd / .tif / .h5 I/O + synthetic 1P data generator
-│   ├── preprocess.py       # Cropping, spatial downsampling, FFT bandpass filter
-│   ├── motion.py           # Multi-day concat, 3-round NoRMCorre, <5 µm QC
-│   ├── extract_classic.py  # 5 Hz dF/F + spatiotemporal PCA-ICA
-│   ├── extract_vit.py      # Summary feature maps + Cellpose-SAM ViT segmentation
-│   └── traces.py           # Full-rate 20 Hz fluorescence & dF/F trace extraction
+│   ├── classic_1p.yaml             # Default Classic pipeline config (Bandpass + NoRMCorre + PCA-ICA)
+│   └── modern_vit_1p.yaml          # Default Modern ML config (Cellpose-SAM ViT + ridge demixing)
+├── LICENSE                         # MIT License
+├── pyproject.toml                  # Package metadata, dependencies, extras ([classic,ml,desktop]), & CLI entrypoints
+├── README.md                       # Project documentation, installation, CLI/UI guide, & citations
+├── requirements.txt                # Core dependencies
+├── src/
+│   └── soma2trace/
+│       ├── __init__.py             # Package version & exports
+│       ├── app.py                  # Streamlit interactive parameter studio & ROI curation UI
+│       ├── cli.py                  # CLI commands (`soma2trace run`, `soma2trace ui`, `soma2trace desktop`)
+│       ├── config.py               # YAML configuration loader & validator
+│       ├── desktop.py              # Standalone native desktop window launcher (PyQt6 webview / frameless browser fallback)
+│       ├── extract_classic.py      # Downsampled ΔF/F + spatiotemporal PCA-ICA extraction
+│       ├── extract_vit.py          # Summary feature maps + Cellpose-SAM ViT segmentation
+│       ├── io.py                   # .isxd / .tif / .h5 I/O + built-in synthetic 1P movie generator
+│       ├── motion.py               # Multi-day concatenation, multi-round NoRMCorre, & <5 µm dislocation QC
+│       ├── preprocess.py           # Border cropping, spatial downsampling, & 2D FFT spatial bandpass filter
+│       └── traces.py               # Full-rate fluorescence & ΔF/F trace projection (with 1P ridge demixing)
 └── tests/
-    └── test_pipeline.py    # End-to-end pipeline test
+    └── test_pipeline.py            # End-to-end synthetic smoke test
 ```
 
 ### Methods & Citations
