@@ -94,8 +94,8 @@ soma2trace/
 
 If you use soma2trace in your research, please cite the underlying foundational methods:
 
-- NoRMCorre: Pnevmatikakis, E. A., & Giovannucci, A. (2017). NoRMCorre: An online algorithm for piecewise rigid motion correction of calcium imaging data. Journal of Neuroscience Methods, 291, 83–94.
-- CaImAn: Giovannucci, A., et al. (2019). CaImAn an open source tool for scalable calcium imaging data analysis. eLife, 8, e38173.
-- Spatiotemporal PCA-ICA: Mukamel, E. A., Nimmerjahn, A., & Schnitzer, M. J. (2009). Automated analysis of cellular signals from large-scale calcium imaging data. Neuron, 63(6), 747–760.
-- CIAtah: Corder, G., et al. (2019). An amygdalar neural ensemble that encodes the unpleasantness of pain. Science, 363(6424), 276–281.Cellpose-SAM: Pachitariu, M., et al. (2025).
-- Cellpose-SAM: Pachitariu, M., et al. (2025). Cellpose-SAM: superhuman generalization for cellular segmentation. bioRxiv.
+- **NoRMCorre:** Pnevmatikakis, E. A., & Giovannucci, A. (2017). NoRMCorre: An online algorithm for piecewise rigid motion correction of calcium imaging data. Journal of Neuroscience Methods, 291, 83–94.
+- **CaImAn:** Giovannucci, A., et al. (2019). CaImAn an open source tool for scalable calcium imaging data analysis. eLife, 8, e38173.
+- **Spatiotemporal PCA-ICA:** Mukamel, E. A., Nimmerjahn, A., & Schnitzer, M. J. (2009). Automated analysis of cellular signals from large-scale calcium imaging data. Neuron, 63(6), 747–760.
+- **CIAtah:** Corder, G., et al. (2019). An amygdalar neural ensemble that encodes the unpleasantness of pain. Science, 363(6424), 276–281.Cellpose-SAM: Pachitariu, M., et al. (2025).
+- **Cellpose-SAM:** Pachitariu, M., et al. (2025). Cellpose-SAM: superhuman generalization for cellular segmentation. bioRxiv.
