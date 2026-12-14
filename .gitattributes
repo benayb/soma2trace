@@ -1,2 +1,4 @@
 # Linguist rules
 *.ipynb linguist-vendored
+notebooks/*.ipynb linguist-vendored
+notebooks/**/*.ipynb linguist-vendored
