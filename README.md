@@ -35,7 +35,7 @@ cd soma2trace
 conda env create -f environment.yml
 conda activate soma2trace
 
-# Option B: Lightweight pip install (Streamlit UI + Classic PCA-ICA engine)
+# Option B: Lightweight pip install (Streamlit UI + Classic mode)
 pip install -e .
 
 # Optional pip extras:
@@ -47,16 +47,14 @@ pip install -e ".[inscopix]"  # .isxd reader
 ### 2. Launch the local GUI
 
 ```bash
-# Option A: Open in your default browser (recommended)
+# Option A: Open in your default browser
 soma2trace ui
 
-# Option B: Open in a standalone frameless desktop window
+# Option B: Open in a desktop window
 soma2trace desktop
 ```
 
-```text
 Select "Synthetic 1P Demo (Instant)" in Tab 1 to test both extraction engines and inspect candidate cells in Tab 2 without needing external imaging files.
-```
 
 ### 3. Run Headless Batch Processing via CLI
 
