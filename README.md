@@ -31,12 +31,10 @@
 git clone [https://github.com/](https://github.com/)<benayb>/soma2trace.git
 cd soma2trace
 
-# Option A: Conda / Mamba (recommended for full CaImAn + Cellpose-SAM support)
-conda env create -f environment.yml
-conda activate soma2trace
-
-# Option B: Lightweight pip install (Streamlit UI + Classic mode)
-pip install -e .
+# Setup the environment
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\Activate.ps1
+pip install -e ".[all]"
 
 # Optional pip extras:
 pip install -e ".[classic]"   # CaImAn NoRMCorre
