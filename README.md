@@ -44,10 +44,14 @@ pip install -e ".[ml]"        # PyTorch + Cellpose-SAM (ViT)
 pip install -e ".[inscopix]"  # .isxd reader
 ```
 
-### 2. Launch the Web UI
+### 2. Launch the local GUI
 
 ```bash
-python -m streamlit run app.py
+# Option A: Open in your default browser (recommended)
+soma2trace ui
+
+# Option B: Open in a standalone frameless desktop window
+soma2trace desktop
 ```
 
 ```text
