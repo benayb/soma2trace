@@ -1,1 +1,101 @@
 # soma2trace
+
+# soma2trace
+
+**1-Photon & 2-Photon Calcium Imaging Cell Curation Pipeline (`Classic` + `Modern ViT`)**
+
+`soma2trace` offers a single, pure-Python CLI and interactive Streamlit curation studio.
+
+---
+
+## Features
+
+* **Unified I/O:** Natively ingests `.isxd`, `.tif`/`.tiff`, and `.h5` movies, plus a built-in synthetic 1P miniscope recording generator for testing.
+
+* **Dual Extraction Approaches:**
+  * **`classic` Mode (Reproducible Longitudinal 1P Pipeline):** Border cropping, spatial binning ($1\times\text{–}8\times$), 2D FFT Gaussian spatial bandpass filtering ($0.005\text{–}0.5\text{ pixel}^{-1}$), multi-day concatenation, multi-round piecewise-rigid NoRMCorre motion correction with automated cross-day dislocation QC ($< 5\ \mu\text{m}$), downsampled $\Delta F/F$ spatiotemporal PCA-ICA, and trace projection.
+  * **`modern_vit` Mode (Deep Learning / Vision Transformer Pipeline):** Computes multi-feature summary projections (`Mean`, `Local Correlation`, `Peak-to-Noise Ratio`) and segments neurons via **Cellpose-SAM** (Vision Transformer backbone) with ridge-regularized demixing for overlapping 1P footprints.
+
+* **Interactive Parameter Studio & ROI Curation (Streamlit):**
+  * Configure every preprocessing, motion-correction, and extraction parameter directly in the browser—no manual YAML editing required.
+  * Export your tuned UI settings with **Save YAML** for reproducible headless CLI batch runs.
+  * Sort ROIs with an interactive Max-Intensity Projection overlay with $\Delta F/F$ trace viewer
+  * Export curated cell traces into `.h5`.
+---
+
+## Quick Start
+
+### 1. Clone & Install
+
+```bash
+git clone [https://github.com/](https://github.com/)<benayb>/soma2trace.git
+cd soma2trace
+
+# Option A: Conda / Mamba (recommended for full CaImAn + Cellpose-SAM support)
+conda env create -f environment.yml
+conda activate soma2trace
+
+# Option B: Lightweight pip install (Streamlit UI + Classic PCA-ICA engine)
+pip install -e .
+
+# Optional pip extras:
+pip install -e ".[classic]"   # CaImAn NoRMCorre
+pip install -e ".[ml]"        # PyTorch + Cellpose-SAM (ViT)
+pip install -e ".[inscopix]"  # .isxd reader
+```
+
+### 2. Launch the Web UI
+
+```bash
+python -m streamlit run app.py
+```
+
+```text
+Select "Synthetic 1P Demo (Instant)" in Tab 1 to test both extraction engines and inspect candidate cells in Tab 2 without needing external imaging files.
+```
+
+### 3. Run Headless Batch Processing via CLI
+
+Edit configs/classic_1p.yaml or configs/modern_vit_1p.yaml with your session paths and run:
+
+```bash
+soma2trace run --config configs/classic_1p.yaml
+```
+
+Outputs are written to results/<experiment_name>/:
+- motion_qc.json — Per-session cross-day residual dislocation ($\mu\text{m}$) and pass/fail flags.
+- pipeline_results.h5 — Motion-corrected $20\text{ Hz}$ movie, spatial masks, max/mean projections, raw fluorescence, and $\Delta F/F$ traces.
+
+### Repository Structure 
+
+```text
+soma2trace/
+├── app.py                  # Streamlit pipeline runner & ROI curation studio
+├── environment.yml         # Full Conda environment (CaImAn + Cellpose-SAM + Streamlit)
+├── pyproject.toml          # Package metadata & CLI entrypoint
+├── requirements.txt        # Lightweight dependencies for Streamlit Cloud demo
+├── configs/
+│   ├── classic_1p.yaml     # Classic IDPS -> NoRMCorre -> PCA-ICA config
+│   └── modern_vit_1p.yaml  # Modern Cellpose-SAM ViT + demixing config
+├── src/soma2trace/
+│   ├── cli.py              # Command-line interface (`soma2trace run`)
+│   ├── config.py           # YAML configuration loader
+│   ├── io.py               # .isxd / .tif / .h5 I/O + synthetic 1P data generator
+│   ├── preprocess.py       # Cropping, spatial downsampling, FFT bandpass filter
+│   ├── motion.py           # Multi-day concat, 3-round NoRMCorre, <5 µm QC
+│   ├── extract_classic.py  # 5 Hz dF/F + spatiotemporal PCA-ICA
+│   ├── extract_vit.py      # Summary feature maps + Cellpose-SAM ViT segmentation
+│   └── traces.py           # Full-rate 20 Hz fluorescence & dF/F trace extraction
+└── tests/
+    └── test_pipeline.py    # End-to-end pipeline test
+```
+
+### Methods & Citations
+
+If you use soma2trace in your research, please cite the underlying foundational methods:
+
+- NoRMCorre: Pnevmatikakis, E. A., & Giovannucci, A. (2017). NoRMCorre: An online algorithm for piecewise rigid motion correction of calcium imaging data. Journal of Neuroscience Methods, 291, 83–94.
+- CaImAn: Giovannucci, A., et al. (2019). CaImAn an open source tool for scalable calcium imaging data analysis. eLife, 8, e38173.
+- Spatiotemporal PCA-ICA: Mukamel, E. A., Nimmerjahn, A., & Schnitzer, M. J. (2009). Automated analysis of cellular signals from large-scale calcium imaging data. Neuron, 63(6), 747–760.
+- CIAtah: Corder, G., et al. (2019). An amygdalar neural ensemble that encodes the unpleasantness of pain. Science, 363(6424), 276–281.Cellpose-SAM: Pachitariu, M., et al. (2025).
+- Cellpose-SAM: Pachitariu, M., et al. (2025). Cellpose-SAM: superhuman generalization for cellular segmentation. bioRxiv.
