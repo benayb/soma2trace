@@ -1,10 +1,8 @@
 # soma2trace
 
-# soma2trace
-
 **1-Photon & 2-Photon Calcium Imaging Cell Curation Pipeline (`Classic` + `Modern ViT`)**
 
-`soma2trace` offers a single, pure-Python CLI and interactive Streamlit curation studio.
+`soma2trace` is a pure-Python CLI and interactive GUI for cell curation and trace extraction from 1P or 2P microscopy recordings.
 
 ---
 
